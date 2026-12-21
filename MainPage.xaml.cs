@@ -2,23 +2,30 @@
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
+     
         public MainPage()
         {
             InitializeComponent();
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private async void OnPlayClicked(object sender, EventArgs e)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await DisplayAlertAsync("Play", "Start Game", "OK");
         }
+
+        private async void OnLevelClicked(object sender, EventArgs e)
+        {
+            await DisplayAlertAsync("Levels", "Select Level", "OK");
+        }
+
+        private async void OnScoresClicked(object sender, EventArgs e)
+        {
+            await DisplayAlertAsync("Scores", "High Scores", "OK");
+        }
+
+        private async void OnSettingsClicked(object sender, EventArgs e)
+        {
+            await DisplayAlertAsync("Settings", "Game Settings", "OK");
+        }
+
     }
 }
