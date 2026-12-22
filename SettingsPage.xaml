@@ -53,6 +53,11 @@
                     <x:String>Pink</x:String>
                 </Picker.Items>
             </Picker>
+            
+            <Button Text="Choose Background Image"
+            BackgroundColor="DarkSlateBlue"
+            TextColor="White"
+            Clicked="OnChooseImageClicked" />
 
             <Button Text="Save Settings"
                     BackgroundColor="Turquoise"

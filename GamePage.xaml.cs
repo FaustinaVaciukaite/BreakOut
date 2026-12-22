@@ -321,6 +321,13 @@ public partial class GamePage : ContentPage
         {
             Ball.Color = Colors.White;
         }
+
+        // Load the saved background image
+        if (File.Exists(FileService.Data.BackgroundImage))
+        {
+            BackgroundImageSource = FileService.Data.BackgroundImage;
+            GameArea.BackgroundColor = Colors.Transparent;
+        }
     }
     private async void WinGame()
     {
