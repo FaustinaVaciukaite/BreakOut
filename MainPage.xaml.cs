@@ -1,29 +1,36 @@
-﻿namespace FaustinaValciukaiteProject
+﻿namespace FaustinaValciukaiteProject;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        public MainPage()
-        {
-            InitializeComponent();
-        }
-        private async void OnPlayClicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new GamePage());
-        }
+        InitializeComponent();
 
-        private async void OnLevelClicked(object sender, EventArgs e)
-        {
-            await DisplayAlertAsync("Levels", "Select Level", "OK");
-        }
+        //load the saved information when main page is created
+        FileService.LoadData();
 
-        private async void OnScoresClicked(object sender, EventArgs e)
-        {
-            await DisplayAlertAsync("Scores", "High Scores", "OK");
-        }
+        GameSettings.Difficulty = FileService.Data.Difficulty;
+        GameSettings.PaddleColour = FileService.Data.PaddleColour;
+        GameSettings.BallColour = FileService.Data.BallColour;
+    }
+    private async void OnPlayClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new GamePage());
+    }
 
-        private async void OnSettingsClicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new SettingsPage());
-        }
+    private async void OnLevelClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new LevelPage());
+    }
+
+    private async void OnScoresClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new HighScoresPage());
+
+    }
+
+    private async void OnSettingsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new SettingsPage());
     }
 }

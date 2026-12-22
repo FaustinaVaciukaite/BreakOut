@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FaustinaValciukaiteProject.LevelPage"
+    BackgroundColor="MidnightBlue"
+    Title="Select Level">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Select Level"
+                   FontSize="35"
+                   TextColor="Turquoise"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Level 1 - Easy"
+                    BackgroundColor="Turquoise"
+                    TextColor="MidnightBlue"
+                    Clicked="OnLevel1Clicked" />
+
+            <Button x:Name="Level2Button"
+                    Text="Level 2 - Medium"
+                    BackgroundColor="Turquoise"
+                    TextColor="MidnightBlue"
+                    Clicked="OnLevel2Clicked" />
+
+            <Button x:Name="Level3Button"
+                    Text="Level 3 - Hard"
+                    BackgroundColor="Turquoise"
+                    TextColor="MidnightBlue"
+                    Clicked="OnLevel3Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

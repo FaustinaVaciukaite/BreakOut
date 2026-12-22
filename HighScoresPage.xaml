@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FaustinaValciukaiteProject.HighScoresPage"
+    BackgroundColor="MidnightBlue"
+    Title="High Scores">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+
+            <Label Text="High Scores"
+                   FontSize="35"
+                   TextColor="Turquoise"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Overall High Score"
+                   FontSize="22"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="HighScoreLabel"
+                   FontSize="40"
+                   TextColor="Turquoise"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="Level1Score"
+                   FontSize="22"
+                   TextColor="White" />
+
+            <Label x:Name="Level2Score"
+                   FontSize="22"
+                   TextColor="White" />
+
+            <Label x:Name="Level3Score"
+                   FontSize="22"
+                   TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
