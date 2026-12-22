@@ -1,15 +1,14 @@
-﻿namespace FaustinaValciukaiteProjectCross
+﻿namespace FaustinaValciukaiteProject
 {
     public partial class MainPage : ContentPage
     {
-     
         public MainPage()
         {
             InitializeComponent();
         }
         private async void OnPlayClicked(object sender, EventArgs e)
         {
-            await DisplayAlertAsync("Play", "Start Game", "OK");
+            await Navigation.PushAsync(new GamePage());
         }
 
         private async void OnLevelClicked(object sender, EventArgs e)
@@ -24,8 +23,7 @@
 
         private async void OnSettingsClicked(object sender, EventArgs e)
         {
-            await DisplayAlertAsync("Settings", "Game Settings", "OK");
+            await Navigation.PushAsync(new SettingsPage());
         }
-
     }
 }

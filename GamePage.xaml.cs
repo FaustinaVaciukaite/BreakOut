@@ -17,6 +17,8 @@ public partial class GamePage : ContentPage
     private int _lives = 3;
     private bool _gameOver = false;
 
+    private int _level = 1;
+
     //list stores all the bricks 
     private List<BoxView> _bricks = new List<BoxView>();
 
@@ -25,7 +27,7 @@ public partial class GamePage : ContentPage
     public GamePage()
     {
         InitializeComponent();
-
+        ApplySettings();
         _gameTimer = Dispatcher.CreateTimer();
         _gameTimer.Interval = TimeSpan.FromMilliseconds(16);
         _gameTimer.Tick += MoveBall;
@@ -52,8 +54,7 @@ public partial class GamePage : ContentPage
 
         if (_ballX == 0 && _ballY == 0)
         {
-            _ballX = GameArea.Width / 2;
-            _ballY = GameArea.Height / 2;
+            ResetBall();
         }
 
         AbsoluteLayout.SetLayoutFlags(Ball,
@@ -147,16 +148,27 @@ public partial class GamePage : ContentPage
         double brickWidth = (GameArea.Width - 40) / 5;
 
         Color[] colours = { Colors.Tomato, Colors.Orange,
-                        Colors.Gold };
+                    Colors.Gold, Colors.MediumSeaGreen,
+                    Colors.MediumPurple };
+
+        int rows = _level + 2;
 
         // Create three rows of five bricks
-        for (int row = 0; row < 3; row++)
+        //level 1 creates three rows level 2 creates four rows
+        //and level three creates five rows
+        for (int row = 0; row < rows; row++)
         {
             for (int col = 0; col < 5; col++)
             {
                 BoxView brick = new BoxView();
 
                 brick.Color = colours[row];
+
+                // Stronger bricks in levels 2 and 3
+                if (_level >= 2 && row == 0)
+                {
+                    brick.Color = Colors.Gray;
+                }
                 brick.CornerRadius = 3;
 
                 double x = 10 + col * (brickWidth + 5);
@@ -187,6 +199,24 @@ public partial class GamePage : ContentPage
             // Check if the ball touches a brick
             if (ballRect.IntersectsWith(brickRect))
             {
+                // Grey bricks require two hits
+                if (brick.Color == Colors.Gray)
+                {
+                    brick.Color = Colors.Tomato;
+                    _speedY = -_speedY;
+
+                    if (_speedY > 0)
+                    {
+                        _ballY = brickRect.Bottom;
+                    }
+                    else
+                    {
+                        _ballY = brickRect.Top - 20;
+                    }
+
+                    break;
+                }
+
                 //removes brick from screen
                 GameArea.Children.Remove(brick);
                 //removes brick from list
@@ -231,8 +261,21 @@ public partial class GamePage : ContentPage
         _ballX = (GameArea.Width - 20) / 2;
         _ballY = (GameArea.Height - 20) / 2;
 
-        _speedX = 4;
-        _speedY = 4;
+        //increase speed
+        _speedX = _level + 3;
+        _speedY = _level + 3;
+
+        // Adjust the speed based on difficulty
+        if (GameSettings.Difficulty == "Easy")
+        {
+            _speedX--;
+            _speedY--;
+        }
+        else if (GameSettings.Difficulty == "Hard")
+        {
+            _speedX += 2;
+            _speedY += 2;
+        }
 
         AbsoluteLayout.SetLayoutFlags(Ball,
             AbsoluteLayoutFlags.None);
@@ -241,13 +284,74 @@ public partial class GamePage : ContentPage
             new Rect(_ballX, _ballY, 20, 20));
     }
 
+    private void ApplySettings()
+    {
+        // Change the paddle colour
+        if (GameSettings.PaddleColour == "White")
+        {
+            Paddle.Color = Colors.White;
+        }
+        else if (GameSettings.PaddleColour == "Orange")
+        {
+            Paddle.Color = Colors.Orange;
+        }
+        else
+        {
+            Paddle.Color = Colors.Turquoise;
+        }
+
+        // Change the ball colour
+        if (GameSettings.BallColour == "Yellow")
+        {
+            Ball.Color = Colors.Yellow;
+        }
+        else if (GameSettings.BallColour == "Pink")
+        {
+            Ball.Color = Colors.Pink;
+        }
+        else
+        {
+            Ball.Color = Colors.White;
+        }
+    }
     private async void WinGame()
     {
         _gameTimer.Stop();
         _gameOver = true;
 
-        await DisplayAlertAsync("Level Complete",
-            "Your score: " + _score, "OK");
+        // Bonus for completing a level without losing lives
+        if (_lives == 3)
+        {
+            _score += 50;
+            ScoreLabel.Text = "Score: " + _score;
+
+            await DisplayAlertAsync("Bonus",
+                "50 extra points for keeping all your lives!",
+                "OK");
+        }
+
+        if (_level < 3)
+        {
+            bool nextLevel = await DisplayAlertAsync(
+                "Level Complete",
+                "Your score: " + _score,
+                "Next Level", "Cancel");
+
+            if (nextLevel)
+            {
+                _level++;
+
+                LevelLabel.Text = "Level " + _level;
+
+                OnRestartClicked(this, EventArgs.Empty);
+            }
+        }
+        else
+        {
+            await DisplayAlertAsync("Congratulations",
+                "You completed all three levels!",
+                "OK");
+        }
     }
 
     private void OnRestartClicked(object sender, EventArgs e)

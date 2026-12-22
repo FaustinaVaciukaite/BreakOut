@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FaustinaValciukaiteProject.SettingsPage"
+    BackgroundColor="MidnightBlue"
+    Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Settings"
+                   FontSize="35"
+                   FontAttributes="Bold"
+                   TextColor="Turquoise"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Difficulty"
+                   TextColor="White"
+                   FontSize="20" />
+
+            <Picker x:Name="DifficultyPicker"
+                    TextColor="White">
+                <Picker.Items>
+                    <x:String>Easy</x:String>
+                    <x:String>Normal</x:String>
+                    <x:String>Hard</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Paddle Colour"
+                   TextColor="White"
+                   FontSize="20" />
+
+            <Picker x:Name="PaddlePicker"
+                    TextColor="White">
+                <Picker.Items>
+                    <x:String>Turquoise</x:String>
+                    <x:String>White</x:String>
+                    <x:String>Orange</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Ball Colour"
+                   TextColor="White"
+                   FontSize="20" />
+
+            <Picker x:Name="BallPicker"
+                    TextColor="White">
+                <Picker.Items>
+                    <x:String>White</x:String>
+                    <x:String>Yellow</x:String>
+                    <x:String>Pink</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Save Settings"
+                    BackgroundColor="Turquoise"
+                    TextColor="MidnightBlue"
+                    Clicked="OnSaveClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
