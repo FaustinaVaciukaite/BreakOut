@@ -1,4 +1,5 @@
 
+
 using Microsoft.Maui.Layouts;
 using static Microsoft.Maui.ApplicationModel.Permissions;
 
@@ -24,10 +25,15 @@ public partial class GamePage : ContentPage
 
      private IDispatcherTimer _gameTimer;
 
-    public GamePage()
+    public GamePage(int level = 1)
     {
         InitializeComponent();
+
+        _level = level;
+        LevelLabel.Text = "Level " + _level;
+
         ApplySettings();
+
         _gameTimer = Dispatcher.CreateTimer();
         _gameTimer.Interval = TimeSpan.FromMilliseconds(16);
         _gameTimer.Tick += MoveBall;
@@ -248,6 +254,8 @@ public partial class GamePage : ContentPage
         {
             _gameOver = true;
 
+            await SaveScore();
+
             await DisplayAlertAsync("Game Over",
                 "Your score: " + _score, "OK");
         }
@@ -330,6 +338,21 @@ public partial class GamePage : ContentPage
                 "OK");
         }
 
+        // Save the completed level
+        if (_level > FileService.Data.CompletedLevel)
+        {
+            FileService.Data.CompletedLevel = _level;
+        }
+
+        // Unlock the next level
+        if (_level < 3 &&
+            _level == FileService.Data.UnlockedLevel)
+        {
+            FileService.Data.UnlockedLevel = _level + 1;
+        }
+
+        await SaveScore();
+
         if (_level < 3)
         {
             bool nextLevel = await DisplayAlertAsync(
@@ -377,6 +400,31 @@ public partial class GamePage : ContentPage
 
         ResetBall();
     }
+    private async Task SaveScore()
+    {
+        // Check for a new overall high score
+        if (_score > FileService.Data.HighScore)
+        {
+            FileService.Data.HighScore = _score;
+        }
+
+        // Check for a new best score for this level
+        if (_score > FileService.Data.BestScores[_level - 1])
+        {
+            FileService.Data.BestScores[_level - 1] = _score;
+        }
+
+        try
+        {
+            FileService.SaveData();
+        }
+        catch
+        {
+            await DisplayAlertAsync("Error",
+                "Unable to save game data", "OK");
+        }
+    }
+
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
