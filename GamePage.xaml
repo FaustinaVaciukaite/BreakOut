@@ -1,87 +1,92 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="FaustinaValciukaiteProjectCross.GamePage"
-    BackgroundColor="MidnightBlue"
-    Title="Brick Breaker">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ x:Class="FaustinaValciukaiteProject.GamePage"
+ BackgroundColor="MidnightBlue"
+ Title="Brick Breaker">
 
     <Grid Padding="15"
-          RowDefinitions="Auto,Auto,*,Auto"
-          RowSpacing="15">
+       RowDefinitions="Auto,Auto,*,Auto"
+       RowSpacing="15">
 
         <Grid Grid.Row="0"
-              ColumnDefinitions="*,*">
+           ColumnDefinitions="*,*">
 
             <Label
-                x:Name="ScoreLabel"
-                Text="Score: 0"
-                TextColor="White"
-                FontSize="20" />
+             x:Name="ScoreLabel"
+             Text="Score: 0"
+             TextColor="White"
+             FontSize="20" />
 
             <Label
-                x:Name="LivesLabel"
-                Grid.Column="1"
-                Text="Lives: 3"
-                TextColor="White"
-                FontSize="20"
-                HorizontalOptions="End" />
+             x:Name="LivesLabel"
+             Grid.Column="1"
+             Text="Lives: 3"
+             TextColor="White"
+             FontSize="20"
+             HorizontalOptions="End" />
 
         </Grid>
 
         <Label
-            x:Name="LevelLabel"
-            Grid.Row="1"
-            Text="Level 1"
-            TextColor="Turquoise"
-            FontSize="22"
-            HorizontalOptions="Center" />
+         x:Name="LevelLabel"
+         Grid.Row="1"
+         Text="Level 1"
+         TextColor="Turquoise"
+         FontSize="22"
+         HorizontalOptions="Center" />
 
         <AbsoluteLayout
-            x:Name="GameArea"
-            Grid.Row="2"
-            BackgroundColor="Black"
-            IsClippedToBounds="True">
+         x:Name="GameArea"
+         Grid.Row="2"
+         BackgroundColor="Black"
+         IsClippedToBounds="True">
 
             <BoxView
-                x:Name="Ball"
-                Color="White"
-                CornerRadius="10"
-                AbsoluteLayout.LayoutBounds="0.5,0.5,20,20"
-                AbsoluteLayout.LayoutFlags="PositionProportional" />
+             x:Name="Ball"
+             Color="White"
+             CornerRadius="10"
+             AbsoluteLayout.LayoutBounds="0.5,0.5,20,20"
+             AbsoluteLayout.LayoutFlags="PositionProportional" />
 
             <BoxView
-                x:Name="Paddle"
-                Color="Turquoise"
-                CornerRadius="5"
-                AbsoluteLayout.LayoutBounds="0.5,0.95,100,15"
-                AbsoluteLayout.LayoutFlags="PositionProportional" />
+             x:Name="Paddle"
+             Color="Turquoise"
+             CornerRadius="5"
+             AbsoluteLayout.LayoutBounds="0.5,0.95,100,15"
+             AbsoluteLayout.LayoutFlags="PositionProportional" />
 
             <BoxView.GestureRecognizers>
-            <PanGestureRecognizer PanUpdated="OnPaddleMoved" />
+                <PanGestureRecognizer PanUpdated="OnPaddleMoved" />
             </BoxView.GestureRecognizers>
-        
+
         </AbsoluteLayout>
 
         <Grid Grid.Row="3"
-              ColumnDefinitions="*,*"
-              ColumnSpacing="10">
+           ColumnDefinitions="*,*,*"
+           ColumnSpacing="10">
 
             <Button
-                Text="Start"
-                BackgroundColor="Turquoise"
-                TextColor="MidnightBlue"
-                Clicked="OnStartClicked" />
+             Text="Start"
+             BackgroundColor="Turquoise"
+             TextColor="MidnightBlue"
+             Clicked="OnStartClicked" />
 
             <Button
-                Grid.Column="1"
-                Text="Pause"
-                BackgroundColor="DarkSlateBlue"
-                TextColor="White"
-                Clicked="OnPauseClicked" />
+             Grid.Column="1"
+             Text="Pause"
+             BackgroundColor="DarkSlateBlue"
+             TextColor="White"
+             Clicked="OnPauseClicked" />
+
+            <Button
+            Grid.Column="2"
+            Text="Restart"
+            BackgroundColor="DarkSlateBlue"
+            TextColor="White"
+            Clicked="OnRestartClicked" />
 
         </Grid>
 
     </Grid>
-
 </ContentPage>

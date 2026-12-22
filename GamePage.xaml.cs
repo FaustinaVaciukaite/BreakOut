@@ -12,35 +12,42 @@ public partial class GamePage : ContentPage
     private double _speedY = 4;
     private double _paddleX;
     private double _paddleStartX;
-    private int score = 0;
-    private bool bricksCreated = false;
+    private int _score = 0;
+    private bool _bricksCreated = false;
+    private int _lives = 3;
+    private bool _gameOver = false;
 
     //list stores all the bricks 
-    List<BoxView> bricks = new List<BoxView>();
+    private List<BoxView> _bricks = new List<BoxView>();
 
-
-    IDispatcherTimer gameTimer;
+     private IDispatcherTimer _gameTimer;
 
     public GamePage()
     {
         InitializeComponent();
 
-        gameTimer = Dispatcher.CreateTimer();
-        gameTimer.Interval = TimeSpan.FromMilliseconds(16);
-        gameTimer.Tick += MoveBall;
+        _gameTimer = Dispatcher.CreateTimer();
+        _gameTimer.Interval = TimeSpan.FromMilliseconds(16);
+        _gameTimer.Tick += MoveBall;
     }
 
     private void OnStartClicked(object sender, EventArgs e)
     {
+
+        if (_gameOver)
+        {
+            return;
+        }
+
         if (GameArea.Width <= 40 || GameArea.Height <= 100)
         {
             return;
         }
 
-        if (!bricksCreated)
+        if (!_bricksCreated)
         {
             CreateBricks();
-            bricksCreated = true;
+            _bricksCreated = true;
         }
 
         if (_ballX == 0 && _ballY == 0)
@@ -52,12 +59,12 @@ public partial class GamePage : ContentPage
         AbsoluteLayout.SetLayoutFlags(Ball,
             AbsoluteLayoutFlags.None);
 
-        gameTimer.Start();
+        _gameTimer.Start();
     }
 
     private void OnPauseClicked(object sender, EventArgs e)
     {
-        gameTimer.Stop();
+        _gameTimer.Stop();
     }
 
     private void MoveBall(object? sender, EventArgs e)
@@ -72,8 +79,8 @@ public partial class GamePage : ContentPage
             _speedX = -_speedX;
         }
 
-        // Bounce off the top and bottom walls
-        if (_ballY <= 0 || _ballY + 20 >= GameArea.Height)
+        // Bounce off the top 
+        if (_ballY <= 0)
         {
             _speedY = -_speedY;
         }
@@ -87,6 +94,13 @@ public partial class GamePage : ContentPage
         {
             _ballY = Paddle.Y - 20;
             _speedY = -_speedY;
+        }
+
+        //lose a life if the player misses the paddle
+        if (_ballY + 20 >= GameArea.Height)
+        {
+            LoseLife();
+            return;
         }
 
         CheckBrickCollision();
@@ -154,7 +168,7 @@ public partial class GamePage : ContentPage
                 //displays the brick
                 GameArea.Children.Add(brick);
                 //stores it in the list
-                bricks.Add(brick);
+                _bricks.Add(brick);
             }
         }
     }
@@ -163,9 +177,9 @@ public partial class GamePage : ContentPage
     {
         Rect ballRect = new Rect(_ballX, _ballY, 20, 20);
 
-        for (int i = 0; i < bricks.Count; i++)
+        for (int i = 0; i < _bricks.Count; i++)
         {
-            BoxView brick = bricks[i];
+            BoxView brick = _bricks[i];
 
             Rect brickRect =
                 AbsoluteLayout.GetLayoutBounds(brick);
@@ -176,20 +190,92 @@ public partial class GamePage : ContentPage
                 //removes brick from screen
                 GameArea.Children.Remove(brick);
                 //removes brick from list
-                bricks.RemoveAt(i);
+                _bricks.RemoveAt(i);
 
                 _speedY = -_speedY;
 
-                score += 10;
-                ScoreLabel.Text = "Score: " + score;
+                _score += 10;
+                ScoreLabel.Text = "Score: " + _score;
 
                 break;
             }
+
         }
+        // Check if all bricks have been destroyed
+        if (_bricks.Count == 0)
+        {
+            WinGame();
+        }
+    }
+    private async void LoseLife()
+    {
+        _lives--;
+        LivesLabel.Text = "Lives: " + _lives;
+
+        _gameTimer.Stop();
+
+        if (_lives == 0)
+        {
+            _gameOver = true;
+
+            await DisplayAlertAsync("Game Over",
+                "Your score: " + _score, "OK");
+        }
+        else
+        {
+            ResetBall();
+        }
+    }
+    private void ResetBall()
+    {
+        _ballX = (GameArea.Width - 20) / 2;
+        _ballY = (GameArea.Height - 20) / 2;
+
+        _speedX = 4;
+        _speedY = 4;
+
+        AbsoluteLayout.SetLayoutFlags(Ball,
+            AbsoluteLayoutFlags.None);
+
+        AbsoluteLayout.SetLayoutBounds(Ball,
+            new Rect(_ballX, _ballY, 20, 20));
+    }
+
+    private async void WinGame()
+    {
+        _gameTimer.Stop();
+        _gameOver = true;
+
+        await DisplayAlertAsync("Level Complete",
+            "Your score: " + _score, "OK");
+    }
+
+    private void OnRestartClicked(object sender, EventArgs e)
+    {
+        _gameTimer.Stop();
+
+        // Remove the remaining bricks
+        foreach (BoxView brick in _bricks)
+        {
+            GameArea.Children.Remove(brick);
+        }
+
+        _bricks.Clear();
+
+        // Reset the game variables
+        _score = 0;
+        _lives = 3;
+        _gameOver = false;
+        _bricksCreated = false;
+
+        ScoreLabel.Text = "Score: 0";
+        LivesLabel.Text = "Lives: 3";
+
+        ResetBall();
     }
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-        gameTimer.Stop();
+        _gameTimer.Stop();
     }
 }
